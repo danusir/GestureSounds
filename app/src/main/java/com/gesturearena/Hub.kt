@@ -55,7 +55,7 @@ object Hub {
         prefs.edit().putBoolean("bg", on).apply()
     }
 
-    fun setSens(v: Float) {
+        @JvmName("applySens") fun setSens(v: Float) {
         val s = ((v * 10f).roundToInt() / 10f).coerceIn(0.6f, 1.6f)
         sens = s
         Tuning.sens = s
