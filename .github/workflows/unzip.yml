@@ -1,0 +1,20 @@
+name: unzip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q GestureSounds_v3.zip
+          shopt -s dotglob
+          mv GestureSounds/* .
+          rmdir GestureSounds
+          rm GestureSounds_v3.zip
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Gesture Sounds 0.3"
+          git push
