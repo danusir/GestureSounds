@@ -8,11 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -q GestureSounds_v3 (2).zip
+          unzip -q GestureSounds_v3(2).zip
           shopt -s dotglob
           mv GestureSounds/* .
           rmdir GestureSounds
-          rm GestureSounds_v3 (2).zip
+          rm GestureSounds_v3(2).zip
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A
